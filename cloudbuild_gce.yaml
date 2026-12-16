@@ -24,7 +24,7 @@ steps:
       --machine-type="${_MACHINE_TYPE}" \
       --no-address \
       --scopes="cloud-platform" \
-      --service-account="spanner-client-benchmarks@${PROJECT_ID}.iam.gserviceaccount.com" \
+      --service-account="${_SERVICE_ACCOUNT}" \
       --provisioning-model=SPOT \
       --instance-termination-action=DELETE \
       --container-restart-policy=never \
