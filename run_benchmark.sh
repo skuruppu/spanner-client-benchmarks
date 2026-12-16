@@ -180,6 +180,10 @@ if [ "$BENCHMARK_TARGET" = "gce" ]; then
 
   VM_ZONE="${ZONE:-$REGION-a}"
   SERVICE_ACCOUNT="${SERVICE_ACCOUNT:-spanner-client-benchmarks@$PROJECT_ID.iam.gserviceaccount.com}"
+  GCE_SUBNET_FLAG=""
+  if [ -n "$SUBNET" ]; then
+    GCE_SUBNET_FLAG="--subnet=$SUBNET"
+  fi
 
   # Submit asynchronous build and GCE deployment to Cloud Build
   echo "Submitting asynchronous build and GCE deployment to Cloud Build for $CLIENT_TYPE..."
@@ -188,7 +192,7 @@ if [ "$BENCHMARK_TARGET" = "gce" ]; then
     --ignore-file=../.gcloudignore \
     --service-account="projects/$PROJECT_ID/serviceAccounts/$SERVICE_ACCOUNT" \
     --async \
-    --substitutions="_IMAGE_NAME=$IMAGE_NAME,_USE_RELEASED_VERSION=${USE_RELEASED_VERSION:-false},_CLIENT_BRANCH=${CLIENT_BRANCH:-main},_CLIENT_REPO=${CLIENT_REPO:-},_JOB_NAME=$JOB_NAME,_ZONE=$VM_ZONE,_MACHINE_TYPE=$MACHINE_TYPE,_SERVICE_ACCOUNT=$SERVICE_ACCOUNT,_CONTAINER_ENVS_B64=$CONTAINER_ENVS_B64,_CONTAINER_ARGS_B64=$CONTAINER_ARGS_B64" \
+    --substitutions="_IMAGE_NAME=$IMAGE_NAME,_USE_RELEASED_VERSION=${USE_RELEASED_VERSION:-false},_CLIENT_BRANCH=${CLIENT_BRANCH:-main},_CLIENT_REPO=${CLIENT_REPO:-},_JOB_NAME=$JOB_NAME,_ZONE=$VM_ZONE,_MACHINE_TYPE=$MACHINE_TYPE,_SERVICE_ACCOUNT=$SERVICE_ACCOUNT,_GCE_SUBNET_FLAG=$GCE_SUBNET_FLAG,_CONTAINER_ENVS_B64=$CONTAINER_ENVS_B64,_CONTAINER_ARGS_B64=$CONTAINER_ARGS_B64" \
     .
   echo "Cloud Build triggered asynchronously. GCE instance will boot on GCP once the build completes."
 else

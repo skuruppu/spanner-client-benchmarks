@@ -28,6 +28,7 @@ steps:
       --project="${PROJECT_ID}" \
       --zone="${_ZONE}" \
       --machine-type="${_MACHINE_TYPE}" \
+      ${_GCE_SUBNET_FLAG} \
       --no-address \
       --scopes="cloud-platform" \
       --service-account="${_SERVICE_ACCOUNT}" \
