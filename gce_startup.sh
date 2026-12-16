@@ -59,6 +59,7 @@ log_info() {
   docker pull "$IMAGE"
   log_info "Starting benchmark container..."
   docker run --rm --name "benchmark-$NAME" \
+    --log-driver=gcplogs \
     --network=host \
     --cpuset-cpus="$CPUSET" \
     "${DOCKER_ENV_FLAGS[@]}" \
